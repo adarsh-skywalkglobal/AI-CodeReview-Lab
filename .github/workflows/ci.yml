@@ -1,0 +1,34 @@
+
+name: .NET 11 CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build .NET 11 API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore ReviewLab.Api/ReviewLab.Api.csproj
+
+      - name: Build application
+        run: dotnet build ReviewLab.Api/ReviewLab.Api.csproj --configuration Release --no-restore
+  
